@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "FORGE",
+  "short_name": "FORGE",
+  "description": "Your training. Your data. Your rules.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1316",
+  "theme_color": "#0d1316",
+  "icons": [
+    {
+      "src": "forge-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "forge-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
