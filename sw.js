@@ -1,6 +1,6 @@
-/* FORGE 0.7.5 — app shell only. Change BUILD with every deployed app release. */
+/* FORGE 0.7.6 — app shell only. Change BUILD with every deployed app release. */
 'use strict';
-const BUILD='0.7.5';
+const BUILD='0.7.6';
 const SCOPE=self.registration.scope;
 const PREFIX='forge-shell:'+SCOPE+':';
 const CACHE=PREFIX+BUILD;
@@ -45,7 +45,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cached=await caches.match(key,{cacheName:CACHE});
     if(cached)return cached;
-    try{return await fetch(req)}catch{
+    try{const r=await fetch(req);if(isShell||key===shell){if(!r.ok||!(await r.clone().text()).includes('<meta name="forge-build" content="'+BUILD+'">'))throw new Error('Cached build unavailable');}return r}catch{
       return new Response('FORGE application files are unavailable. Reconnect to the internet and reopen FORGE.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
     }
   })());
