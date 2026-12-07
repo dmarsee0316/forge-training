@@ -1,6 +1,6 @@
-/* FORGE 0.6.0 — app shell only. Change BUILD with every deployed app release. */
+/* FORGE 0.6.1 — app shell only. Change BUILD with every deployed app release. */
 'use strict';
-const BUILD='0.6.0';
+const BUILD='0.6.1';
 const SCOPE=self.registration.scope;
 const PREFIX='forge-shell:'+SCOPE+':';
 const CACHE=PREFIX+BUILD;
